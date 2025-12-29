@@ -12,8 +12,6 @@ initStrudel({
 
 export default function App() {
   const [playing, setPlaying] = useState(false);
-  const [bars, setBars] = useState<number[]>(Array(16).fill(0));
-  const animationRef = useRef<number>(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const startMusic = () => {
@@ -47,12 +45,6 @@ export default function App() {
       .play();
 
     setPlaying(true);
-
-    const animate = () => {
-      setBars((prev) => prev.map(() => Math.random()));
-      animationRef.current = requestAnimationFrame(animate);
-    };
-    animate();
   };
 
   const stopMusic = () => {
@@ -61,9 +53,7 @@ export default function App() {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
-    cancelAnimationFrame(animationRef.current);
     setPlaying(false);
-    setBars(Array(16).fill(0));
   };
 
   useEffect(() => {
@@ -72,7 +62,6 @@ export default function App() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
-      cancelAnimationFrame(animationRef.current);
     };
   }, []);
 
@@ -122,18 +111,7 @@ export default function App() {
       </div>
 
       <div style={{ display: 'flex', gap: '4px', height: '200px', alignItems: 'flex-end' }}>
-        {bars.map((height, i) => (
-          <div
-            key={i}
-            style={{
-              flex: 1,
-              background: `hsl(${i * 20}, 70%, 50%)`,
-              height: `${height * 100}%`,
-              transition: 'height 0.05s',
-              borderRadius: '4px 4px 0 0',
-            }}
-          />
-        ))}
+        <p style={{ color: '#888' }}>Visualization coming soon...</p>
       </div>
     </div>
   );

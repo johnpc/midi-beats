@@ -34,7 +34,7 @@ export default [
     rules: {
       'react/react-in-jsx-scope': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
-      'no-undef': 'off',
+      '@typescript-eslint/no-unused-vars': 'error',
       'no-unused-vars': 'off',
     },
     settings: {
