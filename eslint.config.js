@@ -24,6 +24,7 @@ export default [
         HTMLAudioElement: 'readonly',
         requestAnimationFrame: 'readonly',
         cancelAnimationFrame: 'readonly',
+        setTimeout: 'readonly',
       },
     },
     plugins: {
