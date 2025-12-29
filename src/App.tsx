@@ -30,16 +30,46 @@ export default function App() {
         .lpf(800)
         .gain(0.3)
         .slow(2)
-        .room(0.4),
+        .room(0.4)
+        .every(8, () =>
+          // bridge - lifts to major
+          note('<[bb3,d4,f4] [c4,e4,g4] [d4,f4,a4] [c4,e4,g4]>')
+            .sound('sawtooth')
+            .lpf(1200)
+            .gain(0.35)
+            .slow(2)
+            .room(0.5)
+        ),
 
       // bass - steady earth beneath
-      note('g2 ~ f2 ~ eb2 ~ f2 ~').sound('sine').lpf(300).gain(0.4).slow(2),
+      note('g2 ~ f2 ~ eb2 ~ f2 ~')
+        .sound('sine')
+        .lpf(300)
+        .gain(0.4)
+        .slow(2)
+        .every(8, () =>
+          // bridge bass - walks up
+          note('bb2 ~ c3 ~ d3 ~ c3 ~').sound('sine').lpf(300).gain(0.45).slow(2)
+        ),
 
       // soft pulse - like distant heartbeat
-      s('bd ~ ~ ~ bd ~ ~ ~').gain(0.25).lpf(200),
+      s('bd ~ ~ ~ bd ~ ~ ~')
+        .gain(0.25)
+        .lpf(200)
+        .every(8, () =>
+          // bridge - adds snare
+          s('bd ~ sd ~ bd ~ sd ~').gain(0.3).lpf(250)
+        ),
 
       // shimmer - occasional sparkle
-      note('g5 ~ ~ bb5 ~ ~ d6 ~').sound('sine').gain(0.2).delay(0.3)
+      note('g5 ~ ~ bb5 ~ ~ d6 ~')
+        .sound('sine')
+        .gain(0.2)
+        .delay(0.3)
+        .every(8, () =>
+          // bridge - more frequent sparkle
+          note('bb5 ~ d6 ~ f6 ~ d6 ~').sound('sine').gain(0.25).delay(0.4)
+        )
     )
       .cpm(75)
       .play();
